@@ -81,6 +81,7 @@ export const DOC_TYPES = [
 
 export const YEARS = [
   { id: 'all', label: 'Tất cả năm' },
+  { id: '2027', label: '2027' },
   { id: '2026', label: '2026' },
   { id: '2025', label: '2025' },
 ]

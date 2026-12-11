@@ -3,12 +3,29 @@ import { POSITIONS } from '../data/constants'
 import { useApp } from '../context/AppContext'
 import { Download, X } from './icons'
 
+const CALENDAR_2027_IDS = new Set([
+  'lich-tuan-thu-thue-ke-toan-2027',
+  'lich-dong-bhxh-bao-cao-lao-dong-2027',
+])
+
+const CALENDAR_2027_GIFTS = {
+  pdfFallbackUrl:
+    'https://drive.google.com/uc?export=download&id=1RR-WyotLsKHlnXc1UJySQaztLDxoNwfb',
+  wallpaperUrl:
+    'https://drive.google.com/uc?export=download&id=1Be_QBd_9UHMtpIfXfUhmP2dXtpdsgEx2',
+  googleCalendarUrl:
+    'https://calendar.google.com/calendar/r?cid=fd3aa5b9f152f07d7dae1f47230be4f3f1df6d454a159980204df352bab26038%40group.calendar.google.com',
+  appleCalendarUrl:
+    'webcal://calendar.google.com/calendar/ical/fd3aa5b9f152f07d7dae1f47230be4f3f1df6d454a159980204df352bab26038%40group.calendar.google.com/public/basic.ics',
+}
+
 const empty = {
   fullName: '',
   email: '',
   phone: '',
   position: '',
   company: '',
+  needConsult: false,
 }
 
 export default function DownloadModal() {
@@ -30,6 +47,7 @@ export default function DownloadModal() {
         phone: user.phone || '',
         position: user.position || '',
         company: user.company || '',
+        needConsult: false,
       })
     } else {
       setForm(empty)
@@ -44,12 +62,25 @@ export default function DownloadModal() {
 
   if (!downloadDoc) return null
 
+  const isCalendar2027 = CALENDAR_2027_IDS.has(downloadDoc.id)
+  const isHrDoc =
+    downloadDoc.id === 'lich-dong-bhxh-bao-cao-lao-dong-2027' ||
+    /nhân sự|nhan-su|bhxh/i.test(`${downloadDoc.category || ''} ${downloadDoc.title || ''}`)
+
+  const consultLabel = isHrDoc
+    ? 'Tôi cần AZTAX rà soát hồ sơ BHXH / Tính lương Payroll 2027 miễn phí'
+    : 'Tôi cần AZTAX tư vấn nhanh BCTC / Quyết toán thuế 2026 miễn phí'
+
   const validate = () => {
     const e = {}
     if (!form.fullName.trim()) e.fullName = 'Vui lòng nhập họ và tên'
     if (!form.email.trim()) e.email = 'Vui lòng nhập email công ty'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       e.email = 'Email không hợp lệ'
+    const phoneDigits = form.phone.replace(/[\s.\-()+]/g, '')
+    if (!phoneDigits) e.phone = 'Vui lòng nhập số điện thoại / Zalo'
+    else if (!/^\d{9,12}$/.test(phoneDigits))
+      e.phone = 'Số điện thoại không hợp lệ (9–12 chữ số)'
     if (!form.position) e.position = 'Vui lòng chọn chức vụ'
     if (!form.company.trim()) e.company = 'Vui lòng nhập tên công ty'
     setErrors(e)
@@ -60,10 +91,18 @@ export default function DownloadModal() {
     ev.preventDefault()
     if (!validate()) return
     setSubmitting(true)
+    const payload = {
+      fullName: form.fullName.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      position: form.position,
+      company: form.company.trim(),
+      need: form.needConsult ? consultLabel : '',
+    }
     setTimeout(() => {
-      submitDownloadLead(form)
+      submitDownloadLead(payload)
       setSubmitting(false)
-    }, 500)
+    }, 450)
   }
 
   const handleDirectDownload = () => {
@@ -71,10 +110,12 @@ export default function DownloadModal() {
     if (downloadDoc?.id) {
       trackDownload(downloadDoc.id, downloadDoc.downloads_count)
     }
-    // Tự động đóng popup sau 2 giây khi bấm Tải xuống trực tiếp
-    setTimeout(() => {
-      setDownloadDoc(null)
-    }, 2000)
+    if (!isCalendar2027) {
+      // Tự động đóng popup sau 2 giây với tài liệu đơn lẻ
+      setTimeout(() => {
+        setDownloadDoc(null)
+      }, 2000)
+    }
   }
 
   const downloadUrl =
@@ -169,7 +210,7 @@ export default function DownloadModal() {
 
               <label>
                 <span className="field-label">
-                  Số điện thoại <span className="optional">(Nếu cần hỗ trợ)</span>
+                  Số điện thoại / Zalo<span className="req">*</span>
                 </span>
                 <input
                   type="tel"
@@ -177,6 +218,16 @@ export default function DownloadModal() {
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="09xx xxx xxx"
                 />
+                {errors.phone && <em className="field-error">{errors.phone}</em>}
+              </label>
+
+              <label className="lead-consult-check">
+                <input
+                  type="checkbox"
+                  checked={form.needConsult}
+                  onChange={(e) => setForm({ ...form, needConsult: e.target.checked })}
+                />
+                <span>{consultLabel}</span>
               </label>
 
               <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
@@ -184,6 +235,62 @@ export default function DownloadModal() {
               </button>
             </form>
           </>
+        ) : isCalendar2027 ? (
+          <div className="download-success calendar-gift-bundle">
+            <div className="success-icon">✓</div>
+            <h2>Trọn bộ quà Lịch 2027 đã sẵn sàng!</h2>
+            <p className="muted">
+              Bạn hãy tải đủ 3 món bên dưới để không bỏ lỡ bất kỳ hạn nộp nào trong năm 2027.
+            </p>
+
+            <div className="gift-list">
+              <a
+                className="btn btn-primary btn-block gift-btn"
+                href={downloadUrl || CALENDAR_2027_GIFTS.pdfFallbackUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={handleDirectDownload}
+              >
+                <Download size={18} />
+                1. Tải Lịch Tuân Thủ 2027 (PDF 14 trang)
+              </a>
+
+              <a
+                className="btn btn-outline btn-block gift-btn"
+                href={CALENDAR_2027_GIFTS.wallpaperUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Download size={18} />
+                2. Tải Hình nền máy tính Tháng 01/2027 (Full HD)
+              </a>
+
+              <div className="gift-cal-box">
+                <div className="gift-cal-title">
+                  3. Đồng bộ nhắc hạn tự động vào điện thoại (1 chạm)
+                </div>
+                <div className="gift-cal-actions">
+                  <a
+                    className="btn btn-outline gift-cal-btn"
+                    href={CALENDAR_2027_GIFTS.googleCalendarUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    📅 Android / Máy tính
+                  </a>
+                  <a
+                    className="btn btn-outline gift-cal-btn"
+                    href={CALENDAR_2027_GIFTS.appleCalendarUrl}
+                  >
+                    🍎 iPhone / Mac
+                  </a>
+                </div>
+                <p className="gift-cal-note">
+                  Android: mở trình duyệt → bấm <strong>Thêm</strong>, lịch tự đồng bộ vào App sau vài giây.
+                </p>
+              </div>
+            </div>
+          </div>
         ) : (
           <div className="download-success">
             <div className="success-icon">✓</div>

@@ -183,22 +183,22 @@ export default function DocumentDetail() {
             </div>
 
             <div className="detail-actions" style={{ flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
-              {!user ? (
+              {hasDownloadUrl ? (
                 <button
                   type="button"
                   className="btn btn-primary"
-                  onClick={() => setAuthModal('login')}
+                  onClick={() => requestDownload(doc)}
                 >
-                  <LogIn size={16} /> Đăng nhập để tải xuống
+                  <Download size={16} /> Tải xuống nhanh (Miễn phí)
                 </button>
               ) : (
-                preview && hasDownloadUrl && (
+                !user && (
                   <button
                     type="button"
                     className="btn btn-primary"
-                    onClick={() => requestDownload(doc)}
+                    onClick={() => setAuthModal('login')}
                   >
-                    <Download size={16} /> Tải xuống nhanh
+                    <LogIn size={16} /> Đăng nhập để tải xuống
                   </button>
                 )
               )}

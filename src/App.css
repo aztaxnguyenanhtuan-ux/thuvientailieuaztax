@@ -4170,3 +4170,84 @@ html, body {
 
 
 
+
+/* ===== 2027 Compliance Calendar Lead Checkbox & 3-Gift Bundle ===== */
+.lead-form label.lead-consult-check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  background: #f0f6ff;
+  border: 1px solid #c9dcf7;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 0.15rem;
+}
+
+.lead-form label.lead-consult-check input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #004aad;
+  cursor: pointer;
+}
+
+.lead-form label.lead-consult-check span {
+  font-size: 0.86rem;
+  line-height: 1.38;
+  color: #1e3a6d;
+  font-weight: 500;
+}
+
+.calendar-gift-bundle .gift-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.calendar-gift-bundle .gift-btn {
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.calendar-gift-bundle .gift-cal-box {
+  background: #f4f8ff;
+  border: 1px solid #d0e1f9;
+  border-radius: 12px;
+  padding: 0.85rem;
+  text-align: center;
+}
+
+.calendar-gift-bundle .gift-cal-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #102a5c;
+  margin-bottom: 0.6rem;
+}
+
+.calendar-gift-bundle .gift-cal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.calendar-gift-bundle .gift-cal-btn {
+  justify-content: center;
+  font-size: 0.84rem;
+  padding: 0.55rem 0.6rem;
+  text-decoration: none;
+  background: #ffffff;
+}
+
+.calendar-gift-bundle .gift-cal-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: #526480;
+  line-height: 1.35;
+}
