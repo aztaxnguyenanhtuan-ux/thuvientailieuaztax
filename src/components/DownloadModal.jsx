@@ -29,11 +29,12 @@ const empty = {
 }
 
 export default function DownloadModal() {
-  const { downloadDoc, setDownloadDoc, submitDownloadLead, user, trackDownload } = useApp()
+  const { downloadDoc, setDownloadDoc, submitDownloadLead, recordLoggedInDownload, user, trackDownload } = useApp()
   const [form, setForm] = useState(empty)
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [downloaded, setDownloaded] = useState(false)
+  const [loggedInRecorded, setLoggedInRecorded] = useState(false)
 
   useEffect(() => {
     if (!downloadDoc) {
@@ -54,6 +55,7 @@ export default function DownloadModal() {
     }
     setErrors({})
     setDownloaded(false)
+    setLoggedInRecorded(false)
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = ''
@@ -105,8 +107,16 @@ export default function DownloadModal() {
     }, 450)
   }
 
+  const ensureLoggedInLeadRecorded = () => {
+    if (user && !loggedInRecorded && downloadDoc) {
+      setLoggedInRecorded(true)
+      recordLoggedInDownload(downloadDoc)
+    }
+  }
+
   const handleDirectDownload = () => {
     setDownloaded(true)
+    ensureLoggedInLeadRecorded()
     if (downloadDoc?.id) {
       trackDownload(downloadDoc.id, downloadDoc.downloads_count)
     }
@@ -260,9 +270,10 @@ export default function DownloadModal() {
                 href={CALENDAR_2027_GIFTS.wallpaperUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={ensureLoggedInLeadRecorded}
               >
                 <Download size={18} />
-                2. Tải Hình nền máy tính Tháng 01/2027 (Full HD)
+                2. Tải Hình nền máy tính Tháng 01/2027 (4K)
               </a>
 
               <div className="gift-cal-box">
@@ -275,12 +286,14 @@ export default function DownloadModal() {
                     href={CALENDAR_2027_GIFTS.googleCalendarUrl}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={ensureLoggedInLeadRecorded}
                   >
                     📅 Android / Máy tính
                   </a>
                   <a
                     className="btn btn-outline gift-cal-btn"
                     href={CALENDAR_2027_GIFTS.appleCalendarUrl}
+                    onClick={ensureLoggedInLeadRecorded}
                   >
                     🍎 iPhone / Mac
                   </a>

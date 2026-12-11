@@ -43,6 +43,7 @@ export type AppContextValue = {
   toggleSave: (docId: string) => Promise<void>
   requestDownload: (doc: DocumentItem) => Promise<void>
   submitDownloadLead: (formData: any) => Promise<void>
+  recordLoggedInDownload: (doc: DocumentItem) => Promise<void>
   trackDownload: (docId: string, currentCount?: number) => Promise<void>
   isSupabaseConfigured: boolean
 }
@@ -117,19 +118,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     async (doc: DocumentItem) => {
       if (user) {
         setDownloadDoc({ ...doc, unlocked: true, lead: user })
-        await saveLead({
-          fullName: user.fullName,
-          email: user.email,
-          phone: user.phone || '',
-          position: user.position || '',
-          company: user.company || '',
-          documentId: doc.id,
-          documentTitle: doc.title,
-          source: 'quick-download-logged-in',
-        })
         return
       }
       setDownloadDoc({ ...doc, unlocked: false })
+    },
+    [user],
+  )
+
+  const recordLoggedInDownload = useCallback(
+    async (doc: DocumentItem) => {
+      if (!user || !doc) return
+      await saveLead({
+        fullName: user.fullName,
+        email: user.email,
+        phone: user.phone || '',
+        position: user.position || '',
+        company: user.company || '',
+        documentId: doc.id,
+        documentTitle: doc.title,
+        source: 'quick-download-logged-in',
+      })
     },
     [user],
   )
@@ -198,6 +206,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleSave,
       requestDownload,
       submitDownloadLead,
+      recordLoggedInDownload,
       trackDownload,
       isSupabaseConfigured: auth.isConfigured,
     }),
@@ -219,6 +228,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleSave,
       requestDownload,
       submitDownloadLead,
+      recordLoggedInDownload,
       trackDownload,
     ],
   )
