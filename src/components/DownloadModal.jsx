@@ -68,8 +68,8 @@ export default function DownloadModal() {
     /nhân sự|nhan-su|bhxh/i.test(`${downloadDoc.category || ''} ${downloadDoc.title || ''}`)
 
   const consultLabel = isHrDoc
-    ? 'Tôi cần AZTAX rà soát hồ sơ BHXH / Tính lương Payroll 2027 miễn phí'
-    : 'Tôi cần AZTAX tư vấn nhanh BCTC / Quyết toán thuế 2026 miễn phí'
+    ? 'Tôi quan tâm dịch vụ BHXH / Tính lương Payroll 2027 (nhận báo giá & tư vấn)'
+    : 'Tôi quan tâm dịch vụ BCTC / Quyết toán thuế 2026 (nhận báo giá & tư vấn)'
 
   const validate = () => {
     const e = {}
