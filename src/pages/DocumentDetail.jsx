@@ -194,9 +194,14 @@ export default function DocumentDetail() {
                   style={
                     isCalendar2027
                       ? {
-                          padding: '0.95rem 1.85rem',
-                          fontSize: '1.08rem',
+                          padding: '0.88rem 1.25rem',
+                          fontSize: '1rem',
                           fontWeight: 800,
+                          lineHeight: 1.35,
+                          whiteSpace: 'normal',
+                          textAlign: 'center',
+                          maxWidth: '100%',
+                          boxSizing: 'border-box',
                           background: 'linear-gradient(90deg, #F37021 0%, #EA580C 100%)',
                           borderColor: '#EA580C',
                           color: '#ffffff',

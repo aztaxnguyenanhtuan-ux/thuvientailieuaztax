@@ -179,14 +179,15 @@ export default function PdfViewer({
               style={{
                 background: '#FFF7ED',
                 borderTop: '2px solid #FDBA74',
-                padding: '1.1rem 1.25rem',
-                gap: '1rem',
+                padding: '1.1rem 1rem',
+                gap: '0.9rem',
+                flexWrap: 'wrap',
               }}
             >
-              <div className="office-gated-text" style={{ color: '#7C2D12' }}>
+              <div className="office-gated-text" style={{ color: '#7C2D12', flex: '1 1 260px' }}>
                 <Download size={20} style={{ color: '#EA580C', flexShrink: 0 }} />
                 <span>
-                  Bạn đang xem thử 3 trang đầu. Bấm nút bên cạnh để{' '}
+                  Bạn đang xem thử 3 trang đầu. Bấm nút bên dưới để{' '}
                   <strong>tải xuống nhanh trọn bộ 14 trang + Hình nền 4K + Lịch tự nhắc 48 mốc</strong>{' '}
                   (miễn phí, không cần tạo mật khẩu).
                 </span>
@@ -196,18 +197,22 @@ export default function PdfViewer({
                 className="btn btn-primary"
                 onClick={onQuickDownload}
                 style={{
-                  padding: '0.85rem 1.5rem',
-                  fontSize: '1rem',
+                  padding: '0.85rem 1.25rem',
+                  fontSize: '0.98rem',
                   fontWeight: 800,
+                  lineHeight: 1.35,
+                  whiteSpace: 'normal',
+                  textAlign: 'center',
+                  maxWidth: '100%',
+                  boxSizing: 'border-box',
                   background: 'linear-gradient(90deg, #F37021 0%, #EA580C 100%)',
                   borderColor: '#EA580C',
                   color: '#ffffff',
                   boxShadow: '0 6px 18px rgba(243, 112, 33, 0.35)',
                   borderRadius: '10px',
-                  whiteSpace: 'nowrap',
                 }}
               >
-                <Download size={18} /> Tải xuống nhanh bản đầy đủ (Miễn phí)
+                <Download size={18} style={{ flexShrink: 0 }} /> Tải xuống nhanh bản đầy đủ (Miễn phí)
               </button>
             </div>
           ) : (

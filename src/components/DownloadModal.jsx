@@ -246,23 +246,46 @@ export default function DownloadModal() {
             </form>
           </>
         ) : isCalendar2027 ? (
-          <div className="download-success calendar-gift-bundle">
+          <div
+            className="download-success calendar-gift-bundle"
+            style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box', overflow: 'hidden' }}
+          >
             <div className="success-icon">✓</div>
             <h2>Trọn bộ quà Lịch 2027 đã sẵn sàng!</h2>
             <p className="muted">
               Bạn hãy tải đủ 3 món bên dưới để không bỏ lỡ bất kỳ hạn nộp nào trong năm 2027.
             </p>
 
-            <div className="gift-list">
+            <div
+              className="gift-list"
+              style={{
+                width: '100%',
+                maxWidth: '100%',
+                boxSizing: 'border-box',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.7rem',
+              }}
+            >
               <a
                 className="btn btn-primary btn-block gift-btn"
                 href={downloadUrl || CALENDAR_2027_GIFTS.pdfFallbackUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={handleDirectDownload}
+                style={{
+                  width: '100%',
+                  maxWidth: '100%',
+                  boxSizing: 'border-box',
+                  whiteSpace: 'normal',
+                  textAlign: 'center',
+                  lineHeight: 1.35,
+                  padding: '0.82rem 0.9rem',
+                  fontSize: '0.92rem',
+                }}
               >
-                <Download size={18} />
-                1. Tải Lịch Tuân Thủ 2027 (PDF 14 trang)
+                <Download size={17} style={{ flexShrink: 0 }} />
+                <span>1. Tải Lịch Tuân Thủ 2027 (PDF 14 trang)</span>
               </a>
 
               <a
@@ -271,22 +294,61 @@ export default function DownloadModal() {
                 target="_blank"
                 rel="noreferrer"
                 onClick={ensureLoggedInLeadRecorded}
+                style={{
+                  width: '100%',
+                  maxWidth: '100%',
+                  boxSizing: 'border-box',
+                  whiteSpace: 'normal',
+                  textAlign: 'center',
+                  lineHeight: 1.35,
+                  padding: '0.82rem 0.9rem',
+                  fontSize: '0.92rem',
+                }}
               >
-                <Download size={18} />
-                2. Tải Hình nền máy tính Tháng 01/2027 (4K)
+                <Download size={17} style={{ flexShrink: 0 }} />
+                <span>2. Tải Hình nền máy tính Tháng 01/2027 (4K)</span>
               </a>
 
-              <div className="gift-cal-box">
-                <div className="gift-cal-title">
+              <div
+                className="gift-cal-box"
+                style={{
+                  width: '100%',
+                  maxWidth: '100%',
+                  boxSizing: 'border-box',
+                  padding: '0.9rem 0.75rem',
+                }}
+              >
+                <div
+                  className="gift-cal-title"
+                  style={{ whiteSpace: 'normal', lineHeight: 1.35, fontSize: '0.92rem' }}
+                >
                   3. Đồng bộ nhắc hạn tự động vào điện thoại (1 chạm)
                 </div>
-                <div className="gift-cal-actions">
+                <div
+                  className="gift-cal-actions"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                    gap: '0.55rem',
+                    width: '100%',
+                  }}
+                >
                   <a
                     className="btn btn-outline gift-cal-btn"
                     href={CALENDAR_2027_GIFTS.googleCalendarUrl}
                     target="_blank"
                     rel="noreferrer"
                     onClick={ensureLoggedInLeadRecorded}
+                    style={{
+                      width: '100%',
+                      minWidth: 0,
+                      boxSizing: 'border-box',
+                      whiteSpace: 'normal',
+                      textAlign: 'center',
+                      lineHeight: 1.25,
+                      padding: '0.7rem 0.45rem',
+                      fontSize: '0.85rem',
+                    }}
                   >
                     📅 Android / Máy tính
                   </a>
@@ -294,11 +356,24 @@ export default function DownloadModal() {
                     className="btn btn-outline gift-cal-btn"
                     href={CALENDAR_2027_GIFTS.appleCalendarUrl}
                     onClick={ensureLoggedInLeadRecorded}
+                    style={{
+                      width: '100%',
+                      minWidth: 0,
+                      boxSizing: 'border-box',
+                      whiteSpace: 'normal',
+                      textAlign: 'center',
+                      lineHeight: 1.25,
+                      padding: '0.7rem 0.45rem',
+                      fontSize: '0.85rem',
+                    }}
                   >
                     🍎 iPhone / Mac
                   </a>
                 </div>
-                <p className="gift-cal-note">
+                <p
+                  className="gift-cal-note"
+                  style={{ whiteSpace: 'normal', lineHeight: 1.4, fontSize: '0.8rem', marginTop: '0.6rem' }}
+                >
                   Android: mở trình duyệt → bấm <strong>Thêm</strong>, lịch tự đồng bộ vào App sau vài giây.
                 </p>
               </div>
