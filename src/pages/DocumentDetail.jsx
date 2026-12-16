@@ -36,6 +36,9 @@ export default function DocumentDetail() {
   )
 
   const isGated = !user
+  const isCalendar2027 =
+    doc?.id === 'lich-tuan-thu-thue-ke-toan-2027' ||
+    doc?.id === 'lich-dong-bhxh-bao-cao-lao-dong-2027'
 
   const related = useMemo(() => {
     if (!doc) return []
@@ -188,8 +191,23 @@ export default function DocumentDetail() {
                   type="button"
                   className="btn btn-primary"
                   onClick={() => requestDownload(doc)}
+                  style={
+                    isCalendar2027
+                      ? {
+                          padding: '0.95rem 1.85rem',
+                          fontSize: '1.08rem',
+                          fontWeight: 800,
+                          background: 'linear-gradient(90deg, #F37021 0%, #EA580C 100%)',
+                          borderColor: '#EA580C',
+                          color: '#ffffff',
+                          boxShadow: '0 8px 22px rgba(243, 112, 33, 0.35)',
+                          borderRadius: '12px',
+                        }
+                      : undefined
+                  }
                 >
-                  <Download size={16} /> Tải xuống nhanh (Miễn phí)
+                  <Download size={isCalendar2027 ? 20 : 16} />{' '}
+                  {isCalendar2027 ? 'Tải xuống nhanh trọn bộ 2027 (Miễn phí)' : 'Tải xuống nhanh (Miễn phí)'}
                 </button>
               ) : (
                 !user && (
@@ -242,9 +260,11 @@ export default function DocumentDetail() {
                       title={doc.title}
                       docType={doc.type}
                       isGated={isGated}
+                      quickDownloadMode={isCalendar2027}
+                      onQuickDownload={hasDownloadUrl ? () => requestDownload(doc) : null}
                       onOpenAuth={setAuthModal}
                       onDownload={
-                        user && hasDownloadUrl
+                        (user || isCalendar2027) && hasDownloadUrl
                           ? () => requestDownload(doc)
                           : null
                       }

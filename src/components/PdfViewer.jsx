@@ -60,6 +60,8 @@ export default function PdfViewer({
   title = 'Tài liệu',
   docType = 'Tài liệu',
   isGated = true,
+  quickDownloadMode = false,
+  onQuickDownload = null,
   onOpenAuth,
   onDownload,
 }) {
@@ -153,10 +155,14 @@ export default function PdfViewer({
           {isGated && (
             <div
               className="google-popout-overlay"
-              title="Đăng nhập để xem đầy đủ"
+              title={quickDownloadMode ? 'Tải xuống nhanh bản đầy đủ' : 'Đăng nhập để xem đầy đủ'}
               onClick={(e) => {
                 e.stopPropagation()
-                onOpenAuth?.('login')
+                if (quickDownloadMode && onQuickDownload) {
+                  onQuickDownload()
+                } else {
+                  onOpenAuth?.('login')
+                }
               }}
             >
               <Lock size={13} />
@@ -167,21 +173,60 @@ export default function PdfViewer({
 
         {/* Thanh bên dưới khung xem */}
         {isGated ? (
-          <div className="office-gated-bar">
-            <div className="office-gated-text">
-              <Lock size={18} />
-              <span>
-                Bạn đang xem bản xem thử 3 trang. <strong>Đăng nhập hoặc đăng ký</strong> tài khoản miễn phí để xem bản đầy đủ và tải file gốc.
-              </span>
-            </div>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => onOpenAuth?.('login')}
+          quickDownloadMode && onQuickDownload ? (
+            <div
+              className="office-gated-bar"
+              style={{
+                background: '#FFF7ED',
+                borderTop: '2px solid #FDBA74',
+                padding: '1.1rem 1.25rem',
+                gap: '1rem',
+              }}
             >
-              Đăng nhập để mở bản đầy đủ
-            </button>
-          </div>
+              <div className="office-gated-text" style={{ color: '#7C2D12' }}>
+                <Download size={20} style={{ color: '#EA580C', flexShrink: 0 }} />
+                <span>
+                  Bạn đang xem thử 3 trang đầu. Bấm nút bên cạnh để{' '}
+                  <strong>tải xuống nhanh trọn bộ 14 trang + Hình nền 4K + Lịch tự nhắc 48 mốc</strong>{' '}
+                  (miễn phí, không cần tạo mật khẩu).
+                </span>
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={onQuickDownload}
+                style={{
+                  padding: '0.85rem 1.5rem',
+                  fontSize: '1rem',
+                  fontWeight: 800,
+                  background: 'linear-gradient(90deg, #F37021 0%, #EA580C 100%)',
+                  borderColor: '#EA580C',
+                  color: '#ffffff',
+                  boxShadow: '0 6px 18px rgba(243, 112, 33, 0.35)',
+                  borderRadius: '10px',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Download size={18} /> Tải xuống nhanh bản đầy đủ (Miễn phí)
+              </button>
+            </div>
+          ) : (
+            <div className="office-gated-bar">
+              <div className="office-gated-text">
+                <Lock size={18} />
+                <span>
+                  Bạn đang xem bản xem thử 3 trang. <strong>Đăng nhập hoặc đăng ký</strong> tài khoản miễn phí để xem bản đầy đủ và tải file gốc.
+                </span>
+              </div>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => onOpenAuth?.('login')}
+              >
+                Đăng nhập để mở bản đầy đủ
+              </button>
+            </div>
+          )
         ) : (
           onDownload && (
             <div className="office-download-bar">
