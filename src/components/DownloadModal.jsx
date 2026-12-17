@@ -19,6 +19,20 @@ const CALENDAR_2027_GIFTS = {
     'webcal://calendar.google.com/calendar/ical/fd3aa5b9f152f07d7dae1f47230be4f3f1df6d454a159980204df352bab26038%40group.calendar.google.com/public/basic.ics',
 }
 
+function getCampaignSource() {
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const raw = (params.get('src') || params.get('utm_source') || '').trim().toLowerCase()
+    if (raw) {
+      sessionStorage.setItem('aztax_campaign_src', raw)
+      return raw
+    }
+    return sessionStorage.getItem('aztax_campaign_src') || ''
+  } catch {
+    return ''
+  }
+}
+
 const empty = {
   fullName: '',
   email: '',
@@ -93,12 +107,15 @@ export default function DownloadModal() {
     ev.preventDefault()
     if (!validate()) return
     setSubmitting(true)
+    const src = getCampaignSource()
+    const srcLabel = src === 'fanpage' ? 'Fanpage' : src === 'group' ? 'Group' : src
+    const srcTag = srcLabel ? ` [Nguồn: ${srcLabel}]` : ''
     const payload = {
       fullName: form.fullName.trim(),
       email: form.email.trim(),
       phone: form.phone.trim(),
       position: form.position,
-      company: form.company.trim(),
+      company: `${form.company.trim()}${srcTag}`,
       need: form.needConsult ? consultLabel : '',
     }
     setTimeout(() => {
