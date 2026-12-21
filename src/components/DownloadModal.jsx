@@ -33,6 +33,19 @@ function getCampaignSource() {
   }
 }
 
+function trackGiftEvent(eventName, docId) {
+  try {
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', eventName, {
+        document_id: docId || 'lich-2027',
+        campaign_source: getCampaignSource() || 'direct',
+      })
+    }
+  } catch {
+    // ignore analytics errors
+  }
+}
+
 const empty = {
   fullName: '',
   email: '',
@@ -289,7 +302,10 @@ export default function DownloadModal() {
                 href={downloadUrl || CALENDAR_2027_GIFTS.pdfFallbackUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={handleDirectDownload}
+                onClick={() => {
+                  trackGiftEvent('tai_pdf_lich_2027', downloadDoc?.id)
+                  handleDirectDownload()
+                }}
                 style={{
                   width: '100%',
                   maxWidth: '100%',
@@ -310,7 +326,10 @@ export default function DownloadModal() {
                 href={CALENDAR_2027_GIFTS.wallpaperUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={ensureLoggedInLeadRecorded}
+                onClick={() => {
+                  trackGiftEvent('tai_hinh_nen_4k_2027', downloadDoc?.id)
+                  ensureLoggedInLeadRecorded()
+                }}
                 style={{
                   width: '100%',
                   maxWidth: '100%',
@@ -355,7 +374,10 @@ export default function DownloadModal() {
                     href={CALENDAR_2027_GIFTS.googleCalendarUrl}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={ensureLoggedInLeadRecorded}
+                    onClick={() => {
+                      trackGiftEvent('cai_lich_android_2027', downloadDoc?.id)
+                      ensureLoggedInLeadRecorded()
+                    }}
                     style={{
                       width: '100%',
                       minWidth: 0,
@@ -372,7 +394,10 @@ export default function DownloadModal() {
                   <a
                     className="btn btn-outline gift-cal-btn"
                     href={CALENDAR_2027_GIFTS.appleCalendarUrl}
-                    onClick={ensureLoggedInLeadRecorded}
+                    onClick={() => {
+                      trackGiftEvent('cai_lich_iphone_2027', downloadDoc?.id)
+                      ensureLoggedInLeadRecorded()
+                    }}
                     style={{
                       width: '100%',
                       minWidth: 0,
