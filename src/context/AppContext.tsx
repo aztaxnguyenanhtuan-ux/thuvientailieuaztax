@@ -114,10 +114,37 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [user, savedIds, showToast, openLogin],
   )
 
+  const hasUnlockedRecently = (docId: string): boolean => {
+    try {
+      const raw = localStorage.getItem('aztax_unlocked_docs_v1')
+      if (!raw) return false
+      const map = JSON.parse(raw) as Record<string, number>
+      const ts = map[docId]
+      return typeof ts === 'number' && Date.now() - ts < 7 * 24 * 60 * 60 * 1000
+    } catch {
+      return false
+    }
+  }
+
+  const markDocUnlocked = (docId: string) => {
+    try {
+      const raw = localStorage.getItem('aztax_unlocked_docs_v1')
+      const map: Record<string, number> = raw ? JSON.parse(raw) : {}
+      map[docId] = Date.now()
+      localStorage.setItem('aztax_unlocked_docs_v1', JSON.stringify(map))
+    } catch {
+      // ignore storage errors
+    }
+  }
+
   const requestDownload = useCallback(
     async (doc: DocumentItem) => {
       if (user) {
         setDownloadDoc({ ...doc, unlocked: true, lead: user })
+        return
+      }
+      if (hasUnlockedRecently(doc.id)) {
+        setDownloadDoc({ ...doc, unlocked: true })
         return
       }
       setDownloadDoc({ ...doc, unlocked: false })
@@ -144,13 +171,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const submitDownloadLead = useCallback(
     async (formData: any) => {
-      if (!downloadDoc) return
+      if (!downloadDoc || downloadDoc.unlocked) return
       await saveLead({
         ...formData,
         documentId: downloadDoc.id,
         documentTitle: downloadDoc.title,
         source: 'download-modal',
       })
+      markDocUnlocked(downloadDoc.id)
       setDownloadDoc((prev) =>
         prev ? { ...prev, unlocked: true, lead: formData } : null,
       )
